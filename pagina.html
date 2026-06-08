@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sweet Home Doceria</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#F7F2EE;
+    color:#5C3A21;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    height:60px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#8B5A2B;
+    margin-left:25px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:#B7A7F2;
+}
+
+.hero{
+    min-height:100vh;
+    padding:120px 8% 60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+}
+
+.hero-text{
+    max-width:500px;
+}
+
+.hero-text h1{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-text .sweet{
+    color:#B7A7F2;
+    font-family:'Pacifico',cursive;
+}
+
+.hero-text .home{
+    color:#8B5A2B;
+    font-family:'Pacifico',cursive;
+}
+
+.hero-text p{
+    font-size:1.1rem;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#8B5A2B;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.hero-img img{
+    width:100%;
+    max-width:500px;
+    border-radius:25px;
+}
+
+section{
+    padding:90px 8%;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.titulo h2{
+    color:#B7A7F2;
+    font-size:2rem;
+}
+
+.cards{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    width:320px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.sobre{
+    background:white;
+}
+
+.sobre-container{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.sobre-container img{
+    width:100%;
+    max-width:450px;
+    border-radius:20px;
+}
+
+.sobre-text{
+    flex:1;
+}
+
+.contato{
+    text-align:center;
+}
+
+.contato p{
+    margin:10px 0;
+}
+
+footer{
+    background:#8B5A2B;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:3rem;
+}
+
+.menu{
+    display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+<img src="https://private-user-images.githubusercontent.com/7737197/599737167-8e314cb8-084d-4f80-9d21-cfa2bd171ee6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3ODAwMDQyNzksIm5iZiI6MTc4MDAwMzk3OSwicGF0aCI6Ii83NzM3MTk3LzU5OTczNzE2Ny04ZTMxNGNiOC0wODRkLTRmODAtOWQyMS1jZmEyYmQxNzFlZTYucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI2MDUyOCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNjA1MjhUMjEzMjU5WiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9MjAyZTZjNTljZDg0MWM4OWJiZWM3NzcxMTg4ZjA4ZDY3OWM3NWNkMDk2ODc1Nzg3MTYwY2I0OGI2MTgzYWRhMiZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC10eXBlPWltYWdlJTJGcG5nIn0.dLzKSUiNe3THYP7vn6NvfjPLRt-QmuQGc07m0e5b7R4" alt="Sweet Home">
+</div>
+
+<div class="menu">
+<a href="#inicio">Início</a>
+<a href="#sobre">Sobre</a>
+<a href="#produtos">Cardápio</a>
+<a href="#contato">Contato</a>
+</div>
+
+</nav>
+
+</header>
+
+<section id="inicio" class="hero">
+
+<div class="hero-text">
+
+<h1>
+<span class="sweet">Sweet</span><br>
+<span class="home">Home</span>
+</h1>
+
+<p>
+Doces feitos com carinho para tornar cada momento especial.
+</p>
+
+<a href="#produtos" class="btn">
+Ver Cardápio
+</a>
+
+</div>
+
+<div class="hero-img">
+
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Bolo">
+
+</div>
+
+</section>
+
+<section id="produtos">
+
+<div class="titulo">
+<h2>Nossos Destaques</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=80">
+
+<div class="card-content">
+<h3>Brigadeiros</h3>
+<p>Clássicos e irresistíveis, feitos com chocolate de alta qualidade.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=80">
+
+<div class="card-content">
+<h3>Cupcakes</h3>
+<p>Sabores variados para deixar seu dia ainda mais doce.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80">
+
+<div class="card-content">
+<h3>Bolos</h3>
+<p>Perfeitos para aniversários, festas e momentos especiais.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="sobre" class="sobre">
+
+<div class="titulo">
+<h2>Sobre Nós</h2>
+</div>
+
+<div class="sobre-container">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80">
+
+<div class="sobre-text">
+
+<p>
+A Sweet Home Doceria nasceu da paixão por criar doces artesanais capazes de transformar momentos simples em lembranças inesquecíveis.
+</p>
+
+<br>
+
+<p>
+Cada receita é preparada com carinho, ingredientes selecionados e muita dedicação para levar mais sabor e felicidade ao seu dia.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contato" class="contato">
+
+<div class="titulo">
+<h2>Contato</h2>
+</div>
+
+<p>📍 Rua das Flores, 123</p>
+<p>📞 (00) 00000-0000</p>
+<p>📧 contato@sweethome.com</p>
+<p>📷 @sweethomedoceria</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Sweet Home Doceria - Todos os direitos reservados.</p>
+
+</footer>
+
+</body>
+</html>
